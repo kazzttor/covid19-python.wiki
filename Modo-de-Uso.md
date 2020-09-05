@@ -3,7 +3,8 @@
 Ao acionar a opção de ajuda em `./covid.py -h` temos:
 ```
 Versão do sqlite:  2.6.0
-usage: covid.py [-h] [-i] [-n] [-v NOVODISTRITO] [-r REGISTRA] [-b BALANCO]
+usage: covid.py [-h] [-i] [-n] [-v idlocal] [-r idlocal] [-b idlocal]
+                [-d data]
 
 Sistema de acompanhamento da Covid-19.
 
@@ -12,15 +13,16 @@ optional arguments:
   -i, --inicializa      inicializa banco de dados sqlite (elimina dados
                         existentes).
   -n, --novolocal       cadastra um novo local.
-  -v NOVODISTRITO, --novodistrito NOVODISTRITO
-                        <id do local> cadastra uma nova região para um local
+  -v idlocal, --novodistrito idlocal
+                        cadastra uma nova região para um local existente.
+  -r idlocal, --registra idlocal
+                        cadastra os dados do balanço para uma cidade
                         existente.
-  -r REGISTRA, --registra REGISTRA
-                        <id do local> cadastra os dados do balanço para uma
-                        cidade existente.
-  -b BALANCO, --balanco BALANCO
-                        <id do local> exibe os dados do balanço para uma
-                        cidade existente.
+  -b idlocal, --balanco idlocal
+                        exibe os dados do balanço para uma cidade existente.
+  -d data, --data data  (opera com as opções -b e -r) define a data de
+                        referência. Omitido -b assume a data atual, -r será
+                        solicitado.
 
 Observe as mensagens após a execução em caso de erros.
 
@@ -58,4 +60,52 @@ Ao confirmar serão feitos dois registros, um para o local e outro para a tabela
 
 **Distrito-pai** é um distrito especial vinculado ao local, onde serão totalizados todos os dados dos distritos, além de permitir a inclusão de informações adicionais, como o número de recuperados, a taxa de ocupação de leitos e UTI e taxa de isolamento.
 
+### Função novodistrito (-v <id do distrito-pai>)
 
+Nesta função é cadastrado um novo distrito que é a subdivisão do distrito. Para operação do sistema é necessária a criação de pelo menos um distrito, para inserção dos dados. Portanto, cada local terá pelo menos dois registros de distritos, um distrito de registro e um distrito-pai. A finalidade do programa é realimente uma análise setorizada de um determinado local.
+
+Ao cadastrar irá apresentar essa mensagem:
+
+```
+== Cadastro de novo distrito ==
+
+Vamos cadastrar um novo distrito, que é uma subdivisão de um local já cadastrado.
+Pode cadastrar quantos quiser e será usado para um balanço específico.
+Para cadastrar é preciso responder a algumas perguntas, como o nome do distrito, população, tipo de local, e a data do início das observações.
+Cadastrando novo distrito para o seguinte local:  Diadema
+Digite o nome do novo distrito:
+
+```
+Digite o número do distrito e tecle <enter>.
+
+Ao cadastrar o distrito, também será solicitado o tipo, como no cadastro de local.
+
+```
+Escolha o tipo de distrito:
+        B - para bairro
+        C - para cidade
+        E - para estado
+        P - para país
+        N - para continente
+        C - para mundo
+        O - para outro
+Digite a letra correspondente ao tipo do novo distrito:
+
+```
+Também será solicitado a data do início das medições, que tem como valor padrão, a data de início das medições do local.
+```
+Digite da data de início das medições (formato 2020-05-02 - padrão data inicio do local):
+```
+Informe, se desejar o macrodistrito, que é um agrupamento de distritos.
+```
+Macrodistrito - é um nome de um agrupamento de distritos, geralmente em regiões vizinhas (opcional):
+```
+São exibidos os dados para confirmação do cadastro, digite s para sim ou n para não. Caso não confirmado, os dados não serão salvos.
+```
+Verifique os dados:
+Nome do distrito: spc
+Tipo: B - Bairro
+Data de início das medições : 2020-05-02
+Sem macrodistrito atribuído.
+Está tudo certo? Confirma? (s/n)
+```
