@@ -4,7 +4,10 @@ Ao acionar a opção de ajuda em `./covid.py -h` temos:
 ```
 Versão do sqlite:  2.6.0
 usage: covid.py [-h] [-i] [-n] [-v idlocal] [-r idlocal] [-b idlocal]
-                [-d data]
+                [-x idlocal] [-d data] [--uti [taxadeuti]]
+                [--isolamento [taxadeisolamento]]
+                [--ocupacao [taxadeocupacao]]
+                [--vacinacao Vacinados1dose Vacinados2dose]
 
 Sistema de acompanhamento da Covid-19.
 
@@ -20,12 +23,25 @@ optional arguments:
                         existente.
   -b idlocal, --balanco idlocal
                         exibe os dados do balanço para uma cidade existente.
+  -x idlocal, --exclui idlocal
+                        exclui os dados do balanço para uma cidade existente.
   -d data, --data data  (opera com as opções -b e -r) define a data de
                         referência. Omitido -b assume a data atual, -r será
                         solicitado.
+  --uti [taxadeuti]     registra somente a taxa de uti para o local (requer -r
+                        e a data deve estar registrada).
+  --isolamento [taxadeisolamento]
+                        registra somente a taxa de uti para o local (requer -r
+                        e a data deve estar registrada).
+  --ocupacao [taxadeocupacao]
+                        registra somente a taxa de ocupação de leitos para o
+                        local (requer -r e a data deve estar registrada).
+  --vacinacao Vacinados1dose Vacinados2dose
+                        registra somente a quantidade de pessoas vacinadas
+                        para o local (requer -r e -d definidos e é exigido
+                        dois valores: vacinados da 1ª dose e da 2ª dose).
 
 Observe as mensagens após a execução em caso de erros.
-
 ```
 ### Função inicializa (-i)
 
