@@ -1,1 +1,1 @@
-Welcome to the covid19-python wiki!
+Seja bem-vindo a página Wiki deste projeto.
