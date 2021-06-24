@@ -1,0 +1,1 @@
+Para maiores informações, entre em contato com o desenvolvedor André Arruda por meio do e-mail: [kazzttor@gmail.com](mailto:kazzttor@gmail.com)
