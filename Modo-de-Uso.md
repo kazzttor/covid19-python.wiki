@@ -125,3 +125,10 @@ Data de início das medições : 2020-05-02
 Sem macrodistrito atribuído.
 Está tudo certo? Confirma? (s/n)
 ```
+
+Qual os dados cadastrados, podemos dar início aos registros e também a consulta.
+
+### Função registra (-r <id do distrito>)
+
+A função registra possui um modo interativo: vai percorrendo os distritos, onde o usuário vai informar para cada distrito a quantidade atualizada de casos e óbitos. O sistema compara com o total dos dias anteriores, informando a quantidade nova de casos que será registrada na base de dados. Quando todos todos os distritos tiverem com os dados registrados, será feita a consolidação dos dados para o local, onde serão confirmadas as quantidades de casos e mortes, e é registrada a quantidade de pessoas recuperadas, vacinadas, percentual de taxa de ocupação de leitos e UTI e taxa de isolamento.
+
